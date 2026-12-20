@@ -295,6 +295,22 @@ Interpretation:
   "python_td3_experiments\generate_residual_sac_report_graphs.py"
 ```
 
+## Physical 12 V Hardware Test Bench & Arduino Firmware
+
+In addition to the 24-regime Python and MATLAB/Simulink simulation benchmark, this repository now includes the **physical 12 V DC motor hardware test bench runtime, randomised 100-run Latin-square evaluation protocol, and microcontroller firmware**:
+
+- **[`hardware_bench_12v/`](hardware_bench_12v)** — Host-side 10 ms closed-loop benchmark suite (`bench_runtime.py`, `run_bench.py`, `score_bench.py`, `check_connection.py`, `check_link.py`, `software_check.py`, `make_run_order.py`) evaluating 5 matched control arms (`A`: nominal LQR, `B`: LQR + constant offset diagnostic baseline, `C`: deployed Residual SAC-LQR, `D/E`: driver-drop compensated variants) across 100 randomised runs (`5 rounds × 4 reference profiles × 5 controllers`) with strict packet-echo integrity and 4 A / 60 rad/s hardware safety cutoffs.
+- **[`arduino/`](arduino)** — Embedded Arduino Uno / L298N / quadrature-encoder / ACS712 current-sensing firmware (`uno_host_runtime` and standalone calibration/identification sketches).
+
+```bash
+cd hardware_bench_12v
+python check_connection.py COM3
+python check_link.py
+python software_check.py
+python run_bench.py --session S1 --operator NBM
+python score_bench.py
+```
+
 ## Notes
 
 - Large checkpoint archives are intentionally not tracked in Git.
